@@ -11,7 +11,9 @@ useHead({
     { name: 'viewport', content: 'width=device-width, initial-scale=1' }
   ],
   link: [
-    { rel: 'icon', href: '/favicon.ico' }
+    { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+    { rel: 'icon', type: 'image/png', href: '/favicon.png' },
+    { rel: 'apple-touch-icon', href: '/favicon.png' }
   ],
   htmlAttrs: {
     lang: 'en'
@@ -40,6 +42,8 @@ provide('navigation', navigation)
     </UMain>
 
     <AppFooter />
+
+    <FloatingContact />
 
     <ClientOnly>
       <LazyUContentSearch

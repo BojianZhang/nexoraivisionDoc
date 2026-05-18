@@ -1,8 +1,58 @@
+type HeaderLink = {
+  label: string
+  to: string
+  target?: string
+  activeMatch?: string
+}
+
+const headerLinks: HeaderLink[] = [
+  { label: '文档首页', to: '/', activeMatch: '^/$' },
+  { label: '公益站', to: '/gongyi', activeMatch: '^/gongyi' },
+  { label: 'API 中转', to: '/api', activeMatch: '^/api' },
+  { label: 'Codex 中转', to: '/codex', activeMatch: '^/codex' },
+  { label: 'Claude Code 中转', to: '/claude-code', activeMatch: '^/claude-code' },
+  { label: 'Gemini 中转', to: '/gemini', activeMatch: '^/gemini' }
+]
+
 export default defineAppConfig({
   ui: {
     colors: {
       primary: 'green',
       neutral: 'slate'
+    },
+    pageHero: {
+      slots: {
+        container: 'flex flex-col lg:grid py-10 sm:py-14 lg:py-16 gap-6 sm:gap-y-10',
+        title: 'text-4xl sm:text-5xl text-pretty tracking-tight font-bold text-highlighted',
+        description: 'text-base sm:text-lg text-muted',
+        body: 'mt-4',
+        footer: 'mt-4'
+      },
+      compoundVariants: [
+        { orientation: 'vertical', title: true, class: { body: 'mt-6' } },
+        { orientation: 'vertical', description: true, class: { body: 'mt-6' } },
+        { orientation: 'vertical', body: true, class: { footer: 'mt-6' } }
+      ]
+    },
+    pageSection: {
+      slots: {
+        container: 'flex flex-col lg:grid py-8 sm:py-12 lg:py-14 gap-6 sm:gap-10',
+        title: 'text-2xl sm:text-3xl lg:text-4xl text-pretty tracking-tight font-bold text-highlighted',
+        description: 'text-base text-muted',
+        body: 'mt-6',
+        footer: 'mt-6'
+      },
+      compoundVariants: [
+        { orientation: 'vertical', title: true, class: { body: 'mt-8' } },
+        { orientation: 'vertical', description: true, class: { body: 'mt-8' } },
+        { orientation: 'vertical', body: true, class: { footer: 'mt-8' } }
+      ]
+    },
+    card: {
+      slots: {
+        root: 'overflow-hidden',
+        body: 'p-4 sm:p-5'
+      }
     },
     footer: {
       slots: {
@@ -12,7 +62,7 @@ export default defineAppConfig({
     }
   },
   seo: {
-    siteName: 'Nuxt Docs Template'
+    siteName: 'Nexoraivision Docs'
   },
   header: {
     title: '',
@@ -24,48 +74,28 @@ export default defineAppConfig({
     },
     search: true,
     colorMode: true,
-    links: [{
-      'icon': 'i-simple-icons-github',
-      'to': 'https://github.com/nuxt-ui-templates/docs',
-      'target': '_blank',
-      'aria-label': 'GitHub'
-    }]
+    links: headerLinks
   },
   footer: {
-    credits: `Built with Nuxt UI • © ${new Date().getFullYear()}`,
+    credits: `© ${new Date().getFullYear()} Nexoraivision · 让 AI 触手可及`,
     colorMode: false,
-    links: [{
-      'icon': 'i-simple-icons-discord',
-      'to': 'https://go.nuxt.com/discord',
-      'target': '_blank',
-      'aria-label': 'Nuxt on Discord'
-    }, {
-      'icon': 'i-simple-icons-x',
-      'to': 'https://go.nuxt.com/x',
-      'target': '_blank',
-      'aria-label': 'Nuxt on X'
-    }, {
-      'icon': 'i-simple-icons-github',
-      'to': 'https://github.com/nuxt/ui',
-      'target': '_blank',
-      'aria-label': 'Nuxt UI on GitHub'
-    }]
+    links: [] as Array<{ label: string, to: string, target?: string }>
   },
   toc: {
-    title: 'Table of Contents',
+    title: '本页内容',
     bottom: {
-      title: 'Community',
-      edit: 'https://github.com/nuxt-ui-templates/docs/edit/main/content',
+      title: '相关链接',
+      edit: '',
       links: [{
-        icon: 'i-lucide-star',
-        label: 'Star on GitHub',
-        to: 'https://github.com/nuxt/ui',
-        target: '_blank'
+        icon: 'i-lucide-life-buoy',
+        label: '联系客服',
+        to: '/contact',
+        target: '_self'
       }, {
-        icon: 'i-lucide-book-open',
-        label: 'Nuxt UI docs',
-        to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
-        target: '_blank'
+        icon: 'i-lucide-activity',
+        label: '运行状态',
+        to: '/api/channel-status',
+        target: '_self'
       }]
     }
   }

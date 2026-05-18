@@ -1,263 +1,96 @@
 ---
 seo:
-  title: Nuxt Docs Template
-  description: Create stunning, fast and SEO-optimized documentation sites with Nuxt UI.
+  title: Nexoraivision · AI 服务一站式接入
+  description: Nexoraivision 为国内用户提供 Claude Code、Codex、GPT、Gemini 等主流 AI 工具的 API 中转服务，无需科学上网，稳定直连。
 ---
 
 ::u-page-hero{class="dark:bg-gradient-to-b from-neutral-900 to-neutral-950"}
 ---
-orientation: horizontal
+orientation: vertical
 ---
 #top
 :hero-background
 
+#headline
+  ::div{class="flex justify-center hero-anim"}
+    :::img
+    ---
+    src: /brand/ai.png
+    alt: Nexoraivision
+    class: size-16 sm:size-20 rounded-full object-cover shadow-[0_8px_20px_rgba(0,193,106,0.3)] ring-2 ring-primary/20
+    ---
+    :::
+  ::
+
 #title
-Ship Beautiful [Documentation]{.text-primary}.
+  ::span{class="hero-gradient-text hero-anim hero-anim-delay-1 inline-block"}
+  Nexoraivision
+  ::
 
 #description
-Build professional documentation with Nuxt UI's powerful components, enhanced typography, and seamless Nuxt Content integration. The same system trusted by the entire [Nuxt ecosystem](https://nuxt.com).
+  ::div{class="hero-anim hero-anim-delay-2 text-lg sm:text-xl text-default font-medium"}
+  国内用户使用 Claude、Codex、GPT、Gemini 等 AI 服务的一站式解决方案
+  ::
 
-#links
-  :::u-button
-  ---
-  to: /getting-started
-  size: xl
-  trailing-icon: i-lucide-arrow-right
-  ---
-  Get started
-  :::
-
-  :::u-button
-  ---
-  icon: i-simple-icons-github
-  color: neutral
-  variant: outline
-  size: xl
-  to: https://github.com/nuxt-ui-templates/docs
-  target: _blank
-  ---
-  Use this template
-  :::
-
-#default
-  :::prose-pre
-  ---
-  code: |
-    export default defineNuxtConfig({
-      modules: [
-        '@nuxt/ui',
-        '@nuxt/content',
-        'nuxt-og-image',
-        'nuxt-llms'
-      ],
-
-      css: ['~/assets/css/main.css']
-    })
-  filename: nuxt.config.ts
-  ---
-
-  ```ts [nuxt.config.ts]
-  export default defineNuxtConfig({
-    modules: [
-      '@nuxt/ui',
-      '@nuxt/content',
-      'nuxt-og-image',
-      'nuxt-llms'
-    ],
-
-    css: ['~/assets/css/main.css']
-  })
-  ```
-  :::
+  ::div{class="hero-anim hero-anim-delay-3 mt-2 text-sm sm:text-base text-muted"}
+  提供 API 中转、公益接入、编程工具直连等多种服务
+  ::
 ::
 
 ::u-page-section{class="dark:bg-neutral-950"}
-#title
-Powered by Nuxt UI components
+  :::card-group{class="product-grid"}
+    ::::card
+    ---
+    icon: i-lucide-box
+    title: API 中转
+    to: /api
+    ---
+    企业级 API 中转服务，OpenAI 协议兼容，按量计费
+    ::::
 
-#links
-  :::u-button
-  ---
-  color: neutral
-  size: lg
-  target: _blank
-  to: https://ui.nuxt.com/docs/getting-started/installation/nuxt
-  trailingIcon: i-lucide-arrow-right
-  variant: subtle
-  ---
-  Explore Nuxt UI
-  :::
+    ::::card
+    ---
+    icon: i-lucide-heart-handshake
+    title: 公益站
+    to: /gongyi
+    ---
+    面向 C 端的 AI Web 产品：对话 + 绘画 + 应用 + 画廊 + 思维导图
+    ::::
 
-#features
-  :::u-page-feature
-  ---
-  icon: i-lucide-palette
-  ---
-  #title
-  100+ UI Components
+    ::::card
+    ---
+    icon: i-lucide-code
+    title: Codex 中转
+    to: /codex
+    ---
+    GPT-5.x 系列 + 图像模型，Cursor / OpenCode 直连
+    ::::
 
-  #description
-  Access the complete Nuxt UI component library. From badges to modals, everything styled and accessible out of the box.
-  :::
+    ::::card
+    ---
+    icon: i-lucide-terminal
+    title: Claude Code 中转
+    to: /claude-code
+    ---
+    Anthropic Opus / Sonnet / Haiku 全系列，含快照锁版本
+    ::::
 
-  :::u-page-feature
-  ---
-  icon: i-lucide-type
-  ---
-  #title
-  Beautiful Typography
+    ::::card
+    ---
+    icon: i-lucide-sparkles
+    title: Gemini 中转
+    to: /gemini
+    ---
+    Google Gemini 国内直连，支持多模态与长上下文
+    ::::
 
-  #description
-  Pre-styled prose components with perfect visual harmony. No need for @tailwindcss/typography - get precise control over every element.
-  :::
-
-  :::u-page-feature
-  ---
-  icon: i-lucide-layers
-  ---
-  #title
-  Rich Prose Components
-
-  #description
-  Accordions, cards, callouts, tabs, steps, code blocks, and more - all provided by Nuxt UI for interactive documentation.
-  :::
-
-  :::u-page-feature
-  ---
-  icon: i-lucide-search
-  ---
-  #title
-  Built-in Search
-
-  #description
-  Full-text search with ContentSearch component. No need for Algolia - instant, relevant results with keyboard shortcuts (⌘K).
-  :::
-
-  :::u-page-feature
-  ---
-  icon: i-lucide-navigation
-  ---
-  #title
-  Smart Navigation
-
-  #description
-  Auto-generated navigation with ContentNavigation and ContentToc components. Sticky table of contents and prev/next links.
-  :::
-
-  :::u-page-feature
-  ---
-  icon: i-lucide-moon
-  ---
-  #title
-  Dark Mode Ready
-
-  #description
-  Automatic theme switching with smooth transitions. Respects system preferences and remembers user choice.
-  :::
-::
-
-::u-page-section{class="dark:bg-neutral-950"}
-#title
-Enhanced with Nuxt Content
-
-#links
-  :::u-button
-  ---
-  color: neutral
-  size: lg
-  target: _blank
-  to: https://content.nuxt.com/docs/getting-started/installation
-  trailingIcon: i-lucide-arrow-right
-  variant: subtle
-  ---
-  Explore Nuxt Content
-  :::
-
-#features
-  :::u-page-feature
-  ---
-  icon: i-simple-icons-markdown
-  ---
-  #title
-  MDC Enhanced Markdown
-
-  #description
-  Write in Markdown while embedding Vue components. Seamlessly integrate interactive elements in your content.
-  :::
-
-  :::u-page-feature
-  ---
-  icon: i-lucide-file-text
-  ---
-  #title
-  File-based Routing
-
-  #description
-  Organize content in folders and files. Your documentation structure automatically becomes your navigation.
-  :::
-
-  :::u-page-feature
-  ---
-  icon: i-lucide-code
-  ---
-  #title
-  Syntax Highlighting
-
-  #description
-  Beautiful code blocks with language detection, line numbers, and copy buttons. Support for 100+ languages.
-  :::
-
-  :::u-page-feature
-  ---
-  icon: i-lucide-database
-  ---
-  #title
-  Content Database
-
-  #description
-  Query your content with a MongoDB-like API. Filter, sort, and search through your documentation programmatically.
-  :::
-
-  :::u-page-feature
-  ---
-  icon: i-lucide-file-code
-  ---
-  #title
-  Frontmatter Support
-
-  #description
-  Add metadata to your content files. Define SEO tags, navigation properties, and custom fields.
-  :::
-
-  :::u-page-feature
-  ---
-  icon: i-lucide-git-branch
-  ---
-  #title
-  Version Control
-
-  #description
-  Content lives in your repository. Branch, review, and deploy documentation alongside your code.
-  :::
-::
-
-::u-page-section{class="dark:bg-gradient-to-b from-neutral-950 to-neutral-900"}
-  :::u-page-c-t-a
-  ---
-  links:
-    - label: Start building
-      to: '/getting-started'
-      trailingIcon: i-lucide-arrow-right
-    - label: View on GitHub
-      to: 'https://github.com/nuxt-ui-templates/docs'
-      target: _blank
-      variant: subtle
-      icon: i-simple-icons-github
-  title: Ready to build an amazing documentation?
-  description: Join thousands of developers building with Nuxt and Nuxt UI. Get this template and start shipping today.
-  class: dark:bg-neutral-950
-  ---
-
-  :stars-bg
+    ::::card
+    ---
+    icon: i-lucide-activity
+    title: 运行状态
+    to: /
+    ---
+    各节点实时延迟监控、可用率与历史故障公告
+    ::::
   :::
 ::
