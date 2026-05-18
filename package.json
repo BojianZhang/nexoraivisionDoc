@@ -8,7 +8,13 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "start": "node .output/server/index.mjs",
+    "pm2:start": "pm2 start ecosystem.config.cjs",
+    "pm2:reload": "pm2 reload nexoraivision-docs --update-env",
+    "pm2:stop": "pm2 stop nexoraivision-docs",
+    "pm2:logs": "pm2 logs nexoraivision-docs",
+    "pm2:status": "pm2 status"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.106",
